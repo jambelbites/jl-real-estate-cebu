@@ -1,0 +1,259 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Bath, BedDouble, Maximize2, MapPin, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { properties, type Property, type PropertyCategory, type PropertyStatus } from "@/data/properties";
+import Reveal from "@/components/Reveal";
+
+const categories: Array<"All" | PropertyCategory> = [
+  "All",
+  "House & Lot",
+  "Condominium",
+  "Townhouse",
+  "Residential Lots",
+];
+
+function formatSpecification(value: number | null, suffix = "") {
+  return value === null ? "To be confirmed" : `${value}${suffix}`;
+}
+
+export default function PropertyListings() {
+  const [category, setCategory] = useState<(typeof categories)[number]>("All");
+  const [status, setStatus] = useState<PropertyStatus>("available");
+  const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (selectedProperty && !dialog.open) dialog.showModal();
+    if (!selectedProperty && dialog.open) dialog.close();
+  }, [selectedProperty]);
+
+  const visibleProperties = properties.filter(
+    (property) =>
+      property.status === status && (category === "All" || property.category === category),
+  );
+
+  function closeDetails() {
+    setSelectedProperty(null);
+  }
+
+  return (
+    <section className="listings section-shell" id="properties" aria-labelledby="properties-title">
+      <Reveal className="section-heading">
+        <div>
+          <p className="eyebrow">
+            <span className="eyebrow-rule" />
+            Cebu and beyond
+          </p>
+          <h2 id="properties-title">
+            Discover Your
+            <br />
+            <em>Next Home.</em>
+          </h2>
+        </div>
+        <p className="section-intro">Explore property opportunities in Cebu and beyond.</p>
+      </Reveal>
+
+      <div className="listing-controls" aria-label="Property listing filters">
+        <div className="status-tabs" role="tablist" aria-label="Listing status">
+          {(["available", "sold"] as const).map((item) => (
+            <button
+              key={item}
+              className={`status-tab${status === item ? " is-active" : ""}`}
+              type="button"
+              role="tab"
+              id={`tab-${item}`}
+              aria-controls="listing-panel"
+              aria-selected={status === item}
+              onClick={() => setStatus(item)}
+            >
+              {item === "available" ? "Available" : "Sold properties"}
+            </button>
+          ))}
+        </div>
+        <div className="category-filters" aria-label="Filter by property type">
+          {categories.map((item) => (
+            <button
+              key={item}
+              className={`filter-chip${category === item ? " is-active" : ""}`}
+              type="button"
+              aria-pressed={category === item}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {visibleProperties.length ? (
+        <div
+          className="property-grid"
+          id="listing-panel"
+          role="tabpanel"
+          aria-labelledby={`tab-${status}`}
+          aria-live="polite"
+        >
+          {visibleProperties.map((property, index) => (
+            <motion.article
+              className="property-card"
+              key={property.slug}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+            >
+              <button
+                className="property-image-button"
+                type="button"
+                onClick={() => setSelectedProperty(property)}
+                aria-label={`View details for ${property.name}`}
+              >
+                <Image
+                  src={property.image}
+                  alt={property.imageAlt}
+                  fill
+                  sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                />
+                <span className={`property-badge${property.isPlaceholder ? " is-placeholder" : ""}`}>
+                  {property.isPlaceholder
+                    ? "Sample · not a real listing"
+                    : property.status === "sold"
+                      ? "Sold"
+                      : "Available"}
+                </span>
+                <span className="image-open" aria-hidden="true">
+                  <ArrowUpRight size={18} />
+                </span>
+              </button>
+              <div className="property-copy">
+                <div className="property-type-line">
+                  <span>{property.category}</span>
+                  <span className="property-location">
+                    <MapPin size={13} aria-hidden="true" />
+                    {property.location}
+                  </span>
+                </div>
+                <div className="property-title-row">
+                  <h3>{property.name}</h3>
+                  <p className="property-price">
+                    {property.price ? `₱${property.price}` : "Price to be confirmed"}
+                  </p>
+                </div>
+                <div className="property-specs">
+                  <span>
+                    <BedDouble size={15} aria-hidden="true" />
+                    {property.bedrooms === null ? "Beds —" : `${property.bedrooms} beds`}
+                  </span>
+                  <span>
+                    <Bath size={15} aria-hidden="true" />
+                    {property.bathrooms === null ? "Baths —" : `${property.bathrooms} baths`}
+                  </span>
+                  <span>
+                    <Maximize2 size={14} aria-hidden="true" />
+                    {property.floorArea === null ? "Floor area —" : `${property.floorArea} sqm floor`}
+                  </span>
+                  <span>
+                    <Maximize2 size={14} aria-hidden="true" />
+                    {property.lotArea === null ? "Lot area —" : `${property.lotArea} sqm lot`}
+                  </span>
+                </div>
+                <button
+                  className="property-detail-link"
+                  type="button"
+                  onClick={() => setSelectedProperty(property)}
+                >
+                  View property details <ArrowUpRight size={15} aria-hidden="true" />
+                </button>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      ) : (
+        <div
+          className="listing-empty"
+          id="listing-panel"
+          role="tabpanel"
+          aria-labelledby={`tab-${status}`}
+          aria-live="polite"
+        >
+          <span className="empty-number">—</span>
+          <div>
+            <h3>{status === "sold" ? "No verified sold properties yet." : "No properties in this category yet."}</h3>
+            <p>
+              {status === "sold"
+                ? "Confirmed sales will appear here once details are provided. No sample transactions are shown."
+                : "Check back soon, or get in touch and tell John Loyd what you are looking for."}
+            </p>
+          </div>
+        </div>
+      )}
+
+      <dialog
+        className="property-dialog"
+        ref={dialogRef}
+        aria-labelledby="property-dialog-title"
+        onClose={closeDetails}
+        onClick={(event) => {
+          if (event.target === dialogRef.current) closeDetails();
+        }}
+      >
+        {selectedProperty && (
+          <div className="dialog-content">
+            <div className="dialog-image">
+              <Image src={selectedProperty.image} alt={selectedProperty.imageAlt} fill sizes="90vw" />
+              <span className="property-badge is-placeholder">
+                {selectedProperty.isPlaceholder ? "Sample · not a real listing" : selectedProperty.status}
+              </span>
+              <button
+                className="dialog-close"
+                type="button"
+                aria-label="Close property details"
+                onClick={closeDetails}
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="dialog-copy">
+              <p className="eyebrow">{selectedProperty.category}</p>
+              <h2 id="property-dialog-title">{selectedProperty.name}</h2>
+              <p className="dialog-location">
+                <MapPin size={15} aria-hidden="true" />
+                {selectedProperty.location}
+              </p>
+              <p className="dialog-price">
+                {selectedProperty.price ? `₱${selectedProperty.price}` : "Price to be confirmed"}
+              </p>
+              <p className="dialog-description">{selectedProperty.description}</p>
+              <dl className="dialog-specs">
+                <div>
+                  <dt>Bedrooms</dt>
+                  <dd>{formatSpecification(selectedProperty.bedrooms)}</dd>
+                </div>
+                <div>
+                  <dt>Bathrooms</dt>
+                  <dd>{formatSpecification(selectedProperty.bathrooms)}</dd>
+                </div>
+                <div>
+                  <dt>Floor area</dt>
+                  <dd>{formatSpecification(selectedProperty.floorArea, " sqm")}</dd>
+                </div>
+                <div>
+                  <dt>Lot area</dt>
+                  <dd>{formatSpecification(selectedProperty.lotArea, " sqm")}</dd>
+                </div>
+              </dl>
+              <a className="button button-dark" href="#contact" onClick={closeDetails}>
+                Ask about this property <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </section>
+  );
+}
