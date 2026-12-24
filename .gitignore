@@ -12,7 +12,6 @@
 
 # local environment
 .env*
-!.env.example
 
 # debug
 npm-debug.log*

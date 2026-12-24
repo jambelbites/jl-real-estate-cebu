@@ -25,7 +25,7 @@ npm run start
 - Add genuine, permission-approved reviews to `data/testimonials.ts`; until then the About section displays a labeled placeholder.
 - Edit `data/site.ts` to configure phone, email, Facebook, Messenger, and WhatsApp links. Use a phone number for `phone`, an email address for `email`, and full `https://` URLs for social links. Empty values are intentionally presented as not configured.
 - The About section portrait is served from `public/images/agent-portrait.jpg`. Replace it with the approved agent portrait as needed.
-- The inquiry form sends validated submissions to `jl.realestate.cebu@gmail.com` through Gmail SMTP using Nodemailer. For local development, copy `.env.example` to `.env.local`, set `GMAIL_USER` to the sending Gmail account and `GMAIL_APP_PASSWORD` to its Google App Password, then restart the dev server. Create the app password in the Google Account's Security settings after enabling 2-Step Verification. Never commit `.env.local` or share the app password. The form only shows a success message after Gmail accepts the message; delivery failures are reported to the visitor.
+- The inquiry form validates its fields, then opens an email draft addressed to `jl.realestate.cebu@gmail.com` in the visitor's email app. The visitor must review and send the draft; no Gmail App Password or server email configuration is needed, and the website does not claim the email has been sent.
 
 Current listings are presented from details supplied by the agent. Pricing, availability, and specifications may change and should be confirmed directly. No sold properties or client reviews are claimed.
 
@@ -33,7 +33,7 @@ Current listings are presented from details supplied by the agent. Pricing, avai
 
 ### Vercel
 
-Import this project folder into Vercel. The Next.js framework, build command, and output are detected automatically. Use `npm run build` as the production build command. Add `GMAIL_USER` and `GMAIL_APP_PASSWORD` under Project Settings → Environment Variables. Set `NEXT_PUBLIC_SITE_URL` to the deployed canonical URL when using a custom domain; preview deployments use Vercel's deployment URL.
+Import this project folder into Vercel. The Next.js framework, build command, and output are detected automatically. Use `npm run build` as the production build command. No email credentials or environment variables are required. Set `NEXT_PUBLIC_SITE_URL` to the deployed canonical URL when using a custom domain; preview deployments use Vercel's deployment URL.
 
 ### GitHub
 

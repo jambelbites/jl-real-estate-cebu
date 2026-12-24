@@ -15,34 +15,26 @@ const socials = [
 
 export default function AboutContact() {
   const [formNotice, setFormNotice] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity() || isSubmitting) return;
+    if (!form.reportValidity()) return;
 
-    setIsSubmitting(true);
-    setFormNotice("Sending your inquiry…");
-    try {
-      const response = await fetch("/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      });
-      const result: { message?: string; error?: string } = await response.json();
-      if (!response.ok) {
-        setFormNotice(result.error ?? "Your inquiry could not be sent. Please try again.");
-        return;
-      }
-
-      form.reset();
-      setFormNotice(result.message ?? "Your inquiry was sent successfully.");
-    } catch {
-      setFormNotice("Unable to reach the inquiry service. Please try again later.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    const values = new FormData(form);
+    const subject = `Property inquiry from ${String(values.get("name"))}`;
+    const body = [
+      `Name: ${values.get("name")}`,
+      `Email: ${values.get("email")}`,
+      `Contact number: ${values.get("phone")}`,
+      `Preferred property type: ${values.get("propertyType")}`,
+      "",
+      String(values.get("message")),
+    ].join("\n");
+    window.location.href = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setFormNotice(
+      "Your email app should open with a draft. Review it and press Send there; this website has not sent an email.",
+    );
   }
 
   return (
@@ -157,10 +149,6 @@ export default function AboutContact() {
         <Reveal className="inquiry-wrap" delay={0.08}>
           <p className="form-heading">Tell me what you have in mind</p>
           <form className="inquiry-form" id="contact-form" onSubmit={handleSubmit}>
-            <label className="form-honeypot" aria-hidden="true">
-              <span>Leave this field empty</span>
-              <input name="company" type="text" tabIndex={-1} autoComplete="off" />
-            </label>
             <label>
               <span>Name</span>
               <input name="name" type="text" autoComplete="name" required />
@@ -190,12 +178,12 @@ export default function AboutContact() {
               <span>Message</span>
               <textarea name="message" rows={3} required />
             </label>
-            <button className="button button-dark form-submit" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Sending…" : "Send an inquiry"}
+            <button className="button button-dark form-submit" type="submit">
+              Prepare email inquiry
               <ArrowUpRight size={16} aria-hidden="true" />
             </button>
             <p className="form-disclaimer">
-              Your inquiry will be emailed to {siteConfig.contact.email}.
+              Opens an email draft to {siteConfig.contact.email}; you will send it from your email app.
             </p>
             <p className="form-notice" role="status" aria-live="polite">
               {formNotice}
