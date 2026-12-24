@@ -613,11 +613,24 @@ h2 em {
 
 .dialog-image {
   position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
   min-height: 400px;
   background: #d7d1c7;
 }
 
-.dialog-image > img {
+.dialog-image.has-gallery {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dialog-image-item {
+  position: relative;
+  min-width: 0;
+  min-height: 400px;
+  background: #d7d1c7;
+}
+
+.dialog-image-item > img {
   object-fit: cover;
 }
 
@@ -670,6 +683,38 @@ h2 em {
   color: #6f6a61;
   font-size: 11px;
   line-height: 1.8;
+}
+
+.dialog-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+  color: #555047;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.dialog-highlights li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.dialog-highlights li::before {
+  position: absolute;
+  left: 0;
+  color: #9a835f;
+  content: "—";
+}
+
+.dialog-note {
+  border-left: 1px solid var(--champagne);
+  padding-left: 0.75rem;
+  color: #777168;
+  font-size: 9px;
+  line-height: 1.7;
 }
 
 .dialog-specs {
@@ -940,6 +985,14 @@ h2 em {
 .form-disclaimer,
 .form-notice {
   grid-column: 1 / -1;
+}
+
+.form-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .form-submit {
@@ -1229,6 +1282,10 @@ h2 em {
   .dialog-image {
     min-height: 0;
     aspect-ratio: 1.4;
+  }
+
+  .dialog-image-item {
+    min-height: 0;
   }
 
   .dialog-copy {

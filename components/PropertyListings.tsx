@@ -114,8 +114,8 @@ export default function PropertyListings() {
                 aria-label={`View details for ${property.name}`}
               >
                 <Image
-                  src={property.image}
-                  alt={property.imageAlt}
+                  src={property.images[0].src}
+                  alt={property.images[0].alt}
                   fill
                   sizes="(max-width: 680px) 100vw, (max-width: 1000px) 50vw, 33vw"
                 />
@@ -141,13 +141,14 @@ export default function PropertyListings() {
                 <div className="property-title-row">
                   <h3>{property.name}</h3>
                   <p className="property-price">
-                    {property.price ? `₱${property.price}` : "Price to be confirmed"}
+                    {property.priceLabel ?? "Price upon inquiry"}
                   </p>
                 </div>
                 <div className="property-specs">
                   <span>
                     <BedDouble size={15} aria-hidden="true" />
-                    {property.bedrooms === null ? "Beds —" : `${property.bedrooms} beds`}
+                    {property.bedroomLabel ??
+                      (property.bedrooms === null ? "Beds —" : `${property.bedrooms} beds`)}
                   </span>
                   <span>
                     <Bath size={15} aria-hidden="true" />
@@ -204,10 +205,27 @@ export default function PropertyListings() {
       >
         {selectedProperty && (
           <div className="dialog-content">
-            <div className="dialog-image">
-              <Image src={selectedProperty.image} alt={selectedProperty.imageAlt} fill sizes="90vw" />
-              <span className="property-badge is-placeholder">
-                {selectedProperty.isPlaceholder ? "Sample · not a real listing" : selectedProperty.status}
+            <div
+              className={`dialog-image${selectedProperty.images.length > 1 ? " has-gallery" : ""}`}
+            >
+              {selectedProperty.images.map((image) => (
+            <div className="dialog-image-item" key={image.src}>
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="(max-width: 760px) 90vw, 45vw"
+              />
+            </div>
+              ))}
+              <span
+                className={`property-badge${selectedProperty.isPlaceholder ? " is-placeholder" : ""}`}
+              >
+            {selectedProperty.isPlaceholder
+              ? "Sample · not a real listing"
+              : selectedProperty.status === "sold"
+                ? "Sold"
+                : "Available"}
               </span>
               <button
                 className="dialog-close"
@@ -225,14 +243,18 @@ export default function PropertyListings() {
                 <MapPin size={15} aria-hidden="true" />
                 {selectedProperty.location}
               </p>
-              <p className="dialog-price">
-                {selectedProperty.price ? `₱${selectedProperty.price}` : "Price to be confirmed"}
-              </p>
+              <p className="dialog-price">{selectedProperty.priceLabel ?? "Price upon inquiry"}</p>
               <p className="dialog-description">{selectedProperty.description}</p>
+              <ul className="dialog-highlights">
+                {selectedProperty.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+              {selectedProperty.note && <p className="dialog-note">{selectedProperty.note}</p>}
               <dl className="dialog-specs">
                 <div>
-                  <dt>Bedrooms</dt>
-                  <dd>{formatSpecification(selectedProperty.bedrooms)}</dd>
+                  <dt>Bedrooms / layout</dt>
+                  <dd>{selectedProperty.bedroomLabel ?? formatSpecification(selectedProperty.bedrooms)}</dd>
                 </div>
                 <div>
                   <dt>Bathrooms</dt>

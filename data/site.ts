@@ -5,9 +5,9 @@ export const siteConfig = {
   affiliation: "Filipino Homes",
   location: "Cebu, Philippines",
   contact: {
-    phone: "",
-    email: "",
-    facebook: "",
+    phone: "0970 624 2342",
+    email: "jl.realestate.cebu@gmail.com",
+    facebook: "https://www.facebook.com/johnloyd.delacruz.37604",
     messenger: "",
     whatsapp: "",
   },

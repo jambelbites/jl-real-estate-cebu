@@ -18,8 +18,8 @@ export default function Footer() {
         Affiliated with {siteConfig.affiliation}
       </p>
       <p className="footer-disclaimer">
-        Property details are placeholders until verified. Availability, specifications, and prices
-        should be confirmed directly.
+        Prices, availability, and property details may change. Please confirm current information
+        directly with John Loyd.
       </p>
       <div className="footer-socials" aria-label="Social media">
         {socialLinks.some(([, href]) => href) ? (

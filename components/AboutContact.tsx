@@ -15,30 +15,34 @@ const socials = [
 
 export default function AboutContact() {
   const [formNotice, setFormNotice] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    if (!form.reportValidity()) return;
-    if (!siteConfig.contact.email) {
-      setFormNotice(
-        "Your details are valid, but no inquiry email is configured. Add a contact email in data/site.ts before launch. Nothing was sent.",
-      );
-      return;
-    }
+    if (!form.reportValidity() || isSubmitting) return;
 
-    const values = new FormData(form);
-    const subject = `Property inquiry from ${String(values.get("name"))}`;
-    const body = [
-      `Name: ${values.get("name")}`,
-      `Email: ${values.get("email")}`,
-      `Contact number: ${values.get("phone")}`,
-      `Preferred property type: ${values.get("propertyType")}`,
-      "",
-      String(values.get("message")),
-    ].join("\n");
-    window.location.href = `mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setFormNotice("Your email app should open with a draft. Nothing has been sent yet.");
+    setIsSubmitting(true);
+    setFormNotice("Sending your inquiry…");
+    try {
+      const response = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      const result: { message?: string; error?: string } = await response.json();
+      if (!response.ok) {
+        setFormNotice(result.error ?? "Your inquiry could not be sent. Please try again.");
+        return;
+      }
+
+      form.reset();
+      setFormNotice(result.message ?? "Your inquiry was sent successfully.");
+    } catch {
+      setFormNotice("Unable to reach the inquiry service. Please try again later.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -46,12 +50,12 @@ export default function AboutContact() {
       <div className="about-top">
         <Reveal className="portrait-frame">
           <Image
-            src="/images/agent-portrait-placeholder.png"
-            alt="Portrait placeholder supplied with the project"
+            src="/images/agent-portrait.jpg"
+            alt="John Loyd Cañete, real estate professional affiliated with Filipino Homes"
             fill
             sizes="(max-width: 760px) 100vw, 36vw"
           />
-          <span className="portrait-note">Portrait placeholder</span>
+          <span className="portrait-note">John Loyd Cañete · Filipino Homes</span>
         </Reveal>
         <Reveal className="about-copy" delay={0.08}>
           <p className="eyebrow">
@@ -153,6 +157,10 @@ export default function AboutContact() {
         <Reveal className="inquiry-wrap" delay={0.08}>
           <p className="form-heading">Tell me what you have in mind</p>
           <form className="inquiry-form" id="contact-form" onSubmit={handleSubmit}>
+            <label className="form-honeypot" aria-hidden="true">
+              <span>Leave this field empty</span>
+              <input name="company" type="text" tabIndex={-1} autoComplete="off" />
+            </label>
             <label>
               <span>Name</span>
               <input name="name" type="text" autoComplete="name" required />
@@ -182,11 +190,12 @@ export default function AboutContact() {
               <span>Message</span>
               <textarea name="message" rows={3} required />
             </label>
-            <button className="button button-dark form-submit" type="submit">
-              Send an inquiry <ArrowUpRight size={16} aria-hidden="true" />
+            <button className="button button-dark form-submit" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Sending…" : "Send an inquiry"}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </button>
             <p className="form-disclaimer">
-              No inquiry service is connected yet. Submitting this form will not send your details.
+              Your inquiry will be emailed to {siteConfig.contact.email}.
             </p>
             <p className="form-notice" role="status" aria-live="polite">
               {formNotice}

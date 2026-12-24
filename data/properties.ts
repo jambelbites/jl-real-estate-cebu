@@ -6,74 +6,130 @@ export type PropertyCategory =
 
 export type PropertyStatus = "available" | "sold";
 
+export type PropertyImage = {
+  src: string;
+  alt: string;
+};
+
 export type Property = {
   slug: string;
   name: string;
   location: string;
   category: PropertyCategory;
-  image: string;
-  imageAlt: string;
-  price: string | null;
+  images: PropertyImage[];
+  priceLabel: string | null;
   bedrooms: number | null;
+  bedroomLabel?: string;
   bathrooms: number | null;
   floorArea: number | null;
   lotArea: number | null;
   status: PropertyStatus;
   description: string;
+  highlights: string[];
+  note?: string;
   isPlaceholder: boolean;
 };
 
-// Replace these clearly marked samples with verified listings before publishing.
 export const properties: Property[] = [
   {
-    slug: "sample-cebu-residence",
-    name: "Sample Cebu Residence",
-    location: "Cebu, Philippines",
-    category: "House & Lot",
-    image: "/images/sample-residence.png",
-    imageAlt: "Placeholder image of a contemporary residence",
-    price: null,
-    bedrooms: null,
-    bathrooms: null,
-    floorArea: null,
-    lotArea: null,
-    status: "available",
-    description:
-      "Sample listing only. Replace this description and all specifications with verified property information before publishing.",
-    isPlaceholder: true,
-  },
-  {
-    slug: "sample-city-condominium",
-    name: "Sample City Condominium",
-    location: "Cebu, Philippines",
+    slug: "sardinela-resort-residences",
+    name: "Sardinela Resort & Residences",
+    location: "Brgy. Tunga, Moalboal, Cebu",
     category: "Condominium",
-    image: "/images/sample-condominium.png",
-    imageAlt: "Placeholder image of a modern residential property",
-    price: null,
+    images: [
+      {
+        src: "/images/sardinela.jpg",
+        alt: "Sardinela Resort & Residences entrance and resort-style grounds",
+      },
+      {
+        src: "/images/sardinelaresort.jpg",
+        alt: "Sardinela Resort & Residences condominium building",
+      },
+    ],
+    priceLabel: "₱4.5M–₱10M+",
     bedrooms: null,
     bathrooms: null,
     floorArea: null,
     lotArea: null,
     status: "available",
     description:
-      "Sample listing only. Replace this description and all specifications with verified property information before publishing.",
-    isPlaceholder: true,
+      "Own a vacation home or investment property in Moalboal, with its beaches, adventures, and getaways nearby.",
+    highlights: [
+      "Resort-inspired condominium living",
+      "Near the famous Sardine Run and Panagsama Beach",
+      "Accessible to Basdaku White Beach",
+      "Units start at ₱4.5M, with some priced at ₱10M+",
+      "Bank financing available",
+      "A lifestyle option for OFWs, families, and property investors",
+    ],
+    note: "Ask for sample computations, unit details, and current availability.",
+    isPlaceholder: false,
   },
   {
-    slug: "sample-townhouse",
-    name: "Sample Townhouse",
-    location: "Cebu, Philippines",
-    category: "Townhouse",
-    image: "/images/sample-townhouse.png",
-    imageAlt: "Placeholder image of a townhouse property",
-    price: null,
+    slug: "mactan-tower-4-beachfront-studio",
+    name: "Tower 4 Beachfront Studio",
+    location: "Mactan, Cebu",
+    category: "Condominium",
+    images: [
+      {
+        src: "/images/costamira.jpg",
+        alt: "Beachfront condominium residences in Mactan",
+      },
+    ],
+    priceLabel: "From ₱50,000 reservation",
     bedrooms: null,
+    bedroomLabel: "Studio",
     bathrooms: null,
-    floorArea: null,
+    floorArea: 23.54,
     lotArea: null,
     status: "available",
     description:
-      "Sample listing only. Replace this description and all specifications with verified property information before publishing.",
-    isPlaceholder: true,
+      "Tower 4, Option 3A. Spread the downpayment over 59 months for this beachfront studio, with a one-bedroom option also available.",
+    highlights: [
+      "Studio T403.003 · 23.54 sqm",
+      "Total contract price: ₱6,265,512",
+      "Promo discount: ₱100,000",
+      "Reservation fee: ₱50,000",
+      "Spot downpayment (2%): ₱73,400",
+      "Monthly downpayment: ₱10,500 × 59 months (₱619,500 total)",
+      "Total downpayment: ₱742,900 spread over 59 months",
+      "Balance via bank financing (88%): ₱5,422,612",
+      "One-bedroom T403.001 · 38.36 sqm: ₱80,000 reservation, ₱102,700 spot downpayment, ₱15,500 × 59 monthly downpayments, and ₱8,034,532 bank-financing balance",
+      "Includes split-type air-conditioning, kitchen cabinets and countertop, range hood, tiled bathroom with fixtures and glass shower partition, and a sea-view balcony",
+    ],
+    note: "TLTS No. 068. Pricing is based on the October 10, 2026 Tower 4 price list and is subject to change and unit availability. Bank financing is subject to approval. Ask for the latest computation.",
+    isPlaceholder: false,
+  },
+  {
+    slug: "metropolis-2-single-attached-home",
+    name: "Modern Single-Attached House & Lot",
+    location: "Metropolis 2, Talamban, Cebu City",
+    category: "House & Lot",
+    images: [
+      {
+        src: "/images/metropolis-house.jpg",
+        alt: "Modern single-attached house with two-car parking",
+      },
+    ],
+    priceLabel: null,
+    bedrooms: 3,
+    bathrooms: 3,
+    floorArea: 184,
+    lotArea: 120,
+    status: "available",
+    description:
+      "A bright, east-facing home in a low-density, exclusive subdivision with wide roads, designed for comfort and natural airflow.",
+    highlights: [
+      "Ongoing construction · ready for occupancy by April 2027",
+      "184 sqm total floor area: 112 sqm building plus 72 sqm parking and outdoor space",
+      "Three bedrooms, three toilet-and-bath, and a spacious two-car garage",
+      "Living and dining area, porch, and master bedroom walk-in closet",
+      "Kitchen cabinets and countertop",
+      "Included: air-conditioning units in all bedrooms, master walk-in cabinet, Matimco main and bedroom doors, glass shower enclosures, gas burner and range hood",
+      "Concrete fence and gate",
+      "All-in package includes transfer taxes and move-in fees",
+    ],
+    note: "Clean documents. Contact John Loyd for the current price and availability.",
+    isPlaceholder: false,
   },
 ];
