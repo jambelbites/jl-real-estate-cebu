@@ -473,6 +473,23 @@ h2 em {
   background: #f5f2eb;
 }
 
+.property-featured-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(37 37 37 / 12%);
+  padding: 0.5rem 0.65rem;
+  color: var(--charcoal);
+  background: var(--ivory);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
 .image-open {
   position: absolute;
   right: 0.9rem;

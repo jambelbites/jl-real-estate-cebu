@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Bath, BedDouble, Maximize2, MapPin, X } from "lucide-react";
+import { ArrowUpRight, Bath, BedDouble, Maximize2, MapPin, Pin, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { properties, type Property, type PropertyCategory, type PropertyStatus } from "@/data/properties";
 import Reveal from "@/components/Reveal";
@@ -33,10 +33,12 @@ export default function PropertyListings() {
     if (!selectedProperty && dialog.open) dialog.close();
   }, [selectedProperty]);
 
-  const visibleProperties = properties.filter(
-    (property) =>
-      property.status === status && (category === "All" || property.category === category),
-  );
+  const visibleProperties = properties
+    .filter(
+      (property) =>
+        property.status === status && (category === "All" || property.category === category),
+    )
+    .sort((first, second) => Number(second.isFeatured === true) - Number(first.isFeatured === true));
 
   function closeDetails() {
     setSelectedProperty(null);
@@ -127,6 +129,12 @@ export default function PropertyListings() {
                       ? "Sold"
                       : "Available"}
                 </span>
+                {property.isFeatured && (
+                  <span className="property-featured-badge">
+                    <Pin size={12} aria-hidden="true" />
+                    Pinned
+                  </span>
+                )}
                 <span className="image-open" aria-hidden="true">
                   <ArrowUpRight size={18} />
                 </span>
@@ -149,11 +157,15 @@ export default function PropertyListings() {
                   <span>
                     <BedDouble size={15} aria-hidden="true" />
                     {property.bedroomLabel ??
-                      (property.bedrooms === null ? "Beds —" : `${property.bedrooms} beds`)}
+                      (property.bedrooms === null
+                        ? "Beds —"
+                        : `${property.bedrooms} ${property.bedrooms === 1 ? "bed" : "beds"}`)}
                   </span>
                   <span>
                     <Bath size={15} aria-hidden="true" />
-                    {property.bathrooms === null ? "Baths —" : `${property.bathrooms} baths`}
+                    {property.bathrooms === null
+                      ? "Baths —"
+                      : `${property.bathrooms} ${property.bathrooms === 1 ? "bath" : "baths"}`}
                   </span>
                   <span>
                     <Maximize2 size={14} aria-hidden="true" />

@@ -29,9 +29,42 @@ export type Property = {
   highlights: string[];
   note?: string;
   isPlaceholder: boolean;
+  isFeatured?: boolean;
 };
 
 export const properties: Property[] = [
+  {
+    slug: "aduna-beach-villas",
+    name: "Aduna Beach Villas — 1-Bedroom Villa",
+    location: "Brgy. Guinsay, Danao City, Cebu",
+    category: "House & Lot",
+    images: [
+      {
+        src: "/images/aduna-beach-villas.jpg",
+        alt: "Villa and swimming pool at Aduna Beach Villas",
+      },
+    ],
+    priceLabel: "₱10.5M net",
+    bedrooms: 1,
+    bathrooms: 1,
+    floorArea: 107,
+    lotArea: 180,
+    status: "available",
+    description:
+      "A ready-for-occupancy beach villa that has never been occupied, inside the Aduna Beach Villas subdivision in Danao City.",
+    highlights: [
+      "One-bedroom villa with toilet and bath",
+      "180 sqm lot area and 107 sqm floor area",
+      "Kitchen, service area, and carport",
+      "Subdivision amenities include 24-hour security, clubhouse, swimming pool, and beach",
+      "Spot cash or bank financing",
+      "50% spot downpayment, with the remaining 50% spread over two years",
+      "Move-in available after 50% downpayment",
+    ],
+    note: "Selling price: ₱10.5M net. Message John Loyd for more details and a viewing schedule.",
+    isPlaceholder: false,
+    isFeatured: true,
+  },
   {
     slug: "sardinela-resort-residences",
     name: "Sardinela Resort & Residences",
