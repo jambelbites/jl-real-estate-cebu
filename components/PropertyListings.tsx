@@ -13,6 +13,7 @@ const categories: Array<"All" | PropertyCategory> = [
   "Condominium",
   "Townhouse",
   "Residential Lots",
+  "Apartment Building",
 ];
 
 function formatSpecification(value: number | null, suffix = "") {

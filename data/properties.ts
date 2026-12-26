@@ -2,7 +2,8 @@ export type PropertyCategory =
   | "House & Lot"
   | "Condominium"
   | "Townhouse"
-  | "Residential Lots";
+  | "Residential Lots"
+  | "Apartment Building";
 
 export type PropertyStatus = "available" | "sold";
 
@@ -202,6 +203,41 @@ export const properties: Property[] = [
       "Suitable for a home or long-term property investment",
     ],
     note: "Prices are indicative. Message John Loyd for updated inventory, payment terms, and site-viewing arrangements.",
+    isPlaceholder: false,
+  },
+  {
+    slug: "villa-rufina-apartment-compound-2",
+    name: "Villa Rufina Apartment Compound 2",
+    location: "Purok Central, Poblacion Occidental, Consolacion, Cebu",
+    category: "Apartment Building",
+    images: [
+      {
+        src: "/images/villarufina-exterior.jpg",
+        alt: "Exterior of an apartment building at Villa Rufina Compound 2",
+      },
+    ],
+    priceLabel: "₱15M · Slightly negotiable",
+    bedrooms: null,
+    bedroomLabel: "7 apartment units",
+    bathrooms: null,
+    floorArea: 250,
+    lotArea: 1665,
+    status: "available",
+    description:
+      "A seven-unit apartment compound with existing rental units and vacant space for potential expansion.",
+    highlights: [
+      "Titled lot area: 1,665 sqm",
+      "Total floor area: 250 sqm",
+      "Seven units: two small 2-bedroom units, four regular 2-bedroom units, and one studio",
+      "Walking distance to the National Highway",
+      "Individual VECO and water meters per unit",
+      "MCWD and deep-well water sources",
+      "Updated real property taxes",
+      "Fire insurance coverage until June 2027",
+      "Vacant areas available for potential additional apartment buildings",
+      "Seller pays capital gains tax; buyer pays transfer tax, DST, and other applicable taxes and fees",
+    ],
+    note: "Ask John Loyd for details or a private site viewing. Confirm current price and terms.",
     isPlaceholder: false,
   },
 ];
