@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Play } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import Reveal from "@/components/Reveal";
 
@@ -17,8 +17,8 @@ export default function Hero() {
         />
         <div className="hero-image-shade" />
       </div>
-      <div className="hero-copy section-shell">
-        <Reveal>
+      <div className="hero-content section-shell">
+        <Reveal className="hero-copy">
           <p className="eyebrow">
             <span className="eyebrow-rule" />
             {siteConfig.role} · {siteConfig.location}
@@ -42,6 +42,28 @@ export default function Hero() {
           </div>
           <p className="affiliation-line">
             Proudly affiliated with <strong>{siteConfig.affiliation}</strong>
+          </p>
+        </Reveal>
+        <Reveal className="hero-video-panel" delay={0.12}>
+          <div className="hero-video-heading">
+            <span className="hero-video-kicker">
+              <Play size={12} fill="currentColor" aria-hidden="true" />
+              Property spotlight
+            </span>
+          </div>
+          <video
+            className="hero-feature-video"
+            controls
+            playsInline
+            preload="metadata"
+            aria-label="Own Your Private Villa at The Mentigi Point"
+          >
+            <source src="/videos/mentigi-point.mp4" type="video/mp4" />
+            Your browser does not support embedded video.
+          </video>
+          <p className="hero-video-caption">
+            Own Your Private Villa
+            <span>at The Mentigi Point</span>
           </p>
         </Reveal>
       </div>

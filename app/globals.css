@@ -137,19 +137,21 @@ textarea:focus-visible {
   padding: 96px 0 68px;
 }
 
-.hero-copy {
+.hero-content {
   position: relative;
   z-index: 1;
-  display: flex;
-  align-items: center;
+  display: grid;
   width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
 }
 
-.hero-copy > div {
+.hero-copy {
   width: 100%;
-  max-width: 900px;
+  min-width: 0;
 }
 
 .eyebrow {
@@ -184,9 +186,9 @@ textarea:focus-visible {
 }
 
 .hero h1 {
-  max-width: 950px;
+  max-width: 820px;
   color: var(--white);
-  font-size: clamp(3.5rem, 7.2vw, 7.25rem);
+  font-size: clamp(3.5rem, 6vw, 6rem);
   line-height: 0.94;
 }
 
@@ -285,6 +287,66 @@ h2 em {
 .affiliation-line strong {
   color: var(--white);
   font-weight: 600;
+}
+
+.hero-video-panel {
+  width: 100%;
+  max-width: 290px;
+  justify-self: end;
+  border: 1px solid rgb(255 255 255 / 30%);
+  padding: 0.7rem;
+  background: rgb(17 29 37 / 55%);
+  box-shadow: 0 18px 55px rgb(0 0 0 / 22%);
+  backdrop-filter: blur(12px);
+}
+
+.hero-video-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.2rem 0 0.65rem;
+}
+
+.hero-video-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgb(255 255 255 / 80%);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero-feature-video {
+  display: block;
+  width: 100%;
+  max-height: min(47svh, 390px);
+  aspect-ratio: 9 / 14;
+  background: #101820;
+  object-fit: cover;
+}
+
+.hero-feature-video:focus-visible {
+  outline-color: var(--champagne);
+}
+
+.hero-video-caption {
+  margin: 0;
+  padding: 0.8rem 0.15rem 0.15rem;
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.25;
+}
+
+.hero-video-caption span {
+  display: block;
+  margin-top: 0.2rem;
+  color: rgb(255 255 255 / 68%);
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.06em;
 }
 
 .hero-visual {
@@ -1126,8 +1188,21 @@ h2 em {
 }
 
 @media (max-width: 1000px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 245px);
+    gap: 2rem;
+  }
+
   .hero h1 {
-    font-size: clamp(3.5rem, 8vw, 5.6rem);
+    font-size: clamp(3.1rem, 6.8vw, 4.75rem);
+  }
+
+  .hero-video-panel {
+    max-width: 245px;
+  }
+
+  .hero-feature-video {
+    max-height: min(43svh, 330px);
   }
 
   .property-title-row {
@@ -1216,13 +1291,16 @@ h2 em {
   }
 
   .hero {
-    min-height: min(820px, 100svh);
+    min-height: 100svh;
     padding: 75px 0 3.6rem;
   }
 
-  .hero-copy {
-    padding-top: 3rem;
-    padding-bottom: 3rem;
+  .hero-content {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 2rem;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 
   .hero h1 {
@@ -1238,6 +1316,20 @@ h2 em {
     margin-top: 2.2rem;
   }
 
+  .hero-video-panel {
+    display: grid;
+    max-width: 420px;
+    grid-template-columns: minmax(100px, 132px) minmax(0, 1fr);
+    align-items: center;
+    justify-self: start;
+    column-gap: 0.85rem;
+  }
+
+  .hero-video-heading {
+    grid-column: 1 / -1;
+    padding-bottom: 0.5rem;
+  }
+
   .hero-visual {
     background-position: 58% center;
   }
@@ -1246,6 +1338,23 @@ h2 em {
     background:
       linear-gradient(90deg, rgb(15 25 32 / 68%) 0%, rgb(15 25 32 / 38%) 100%),
       linear-gradient(0deg, rgb(15 25 32 / 30%), rgb(15 25 32 / 15%));
+  }
+
+  .hero-feature-video {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+    max-height: none;
+  }
+
+  .hero-video-caption {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 0;
+    font-size: 1rem;
+  }
+
+  .hero-video-caption span {
+    font-size: 9px;
   }
 
   .hero-scroll {
@@ -1368,6 +1477,15 @@ h2 em {
 @media (max-width: 480px) {
   .hero h1 {
     font-size: clamp(2.35rem, 9.8vw, 2.75rem);
+  }
+
+  .hero-content {
+    gap: 1.5rem;
+  }
+
+  .hero-video-panel {
+    max-width: 360px;
+    grid-template-columns: minmax(92px, 112px) minmax(0, 1fr);
   }
 
   .hero-actions {
