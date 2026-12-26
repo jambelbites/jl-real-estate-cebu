@@ -5,8 +5,19 @@ import Reveal from "@/components/Reveal";
 
 export default function Hero() {
   return (
-    <section className="hero section-shell" id="home" aria-labelledby="hero-title">
-      <div className="hero-copy">
+    <section className="hero" id="home" aria-labelledby="hero-title">
+      <div className="hero-visual" aria-hidden="true">
+        <Image
+          className="hero-image"
+          src="/images/hero-architecture.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+        />
+        <div className="hero-image-shade" />
+      </div>
+      <div className="hero-copy section-shell">
         <Reveal>
           <p className="eyebrow">
             <span className="eyebrow-rule" />
@@ -33,22 +44,6 @@ export default function Hero() {
             Proudly affiliated with <strong>{siteConfig.affiliation}</strong>
           </p>
         </Reveal>
-      </div>
-      <div className="hero-visual">
-        <Image
-          className="hero-image"
-          src="/images/hero-architecture.png"
-          alt="Architectural residence at dusk, used as a photography placeholder"
-          fill
-          priority
-          sizes="(max-width: 760px) 100vw, 54vw"
-        />
-        <div className="hero-image-shade" />
-        <span className="image-index">01 / CEBU & BEYOND</span>
-        <p className="image-caption">
-          A place to call yours
-          <span>Real estate, with a more personal touch.</span>
-        </p>
       </div>
       <a className="hero-scroll" href="#properties" aria-label="Scroll to properties">
         <span>Scroll to discover</span>

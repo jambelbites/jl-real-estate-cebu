@@ -78,6 +78,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   padding: 0 clamp(1.5rem, 7.2vw, 7.5rem);
+  color: var(--white);
 }
 
 .wordmark {
@@ -85,12 +86,19 @@ textarea:focus-visible {
   font-weight: 650;
   letter-spacing: 0.14em;
   white-space: nowrap;
+  text-shadow: 0 1px 14px rgb(0 0 0 / 24%);
 }
 
 .primary-nav {
   display: flex;
   align-items: center;
   gap: clamp(1.25rem, 3vw, 3.25rem);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  color: var(--white);
+  background: rgb(20 29 35 / 24%);
+  backdrop-filter: blur(14px);
   font-size: 12px;
 }
 
@@ -100,14 +108,14 @@ textarea:focus-visible {
 
 .primary-nav > a:not(.nav-cta):hover,
 .text-link:hover {
-  color: #8b6d3f;
+  color: #e2d0b1;
 }
 
 .nav-cta {
   display: inline-flex;
   align-items: center;
   gap: 1rem;
-  border-bottom: 1px solid var(--charcoal);
+  border-bottom: 1px solid rgb(255 255 255 / 75%);
   padding: 0.65rem 0;
   font-weight: 600;
 }
@@ -122,22 +130,26 @@ textarea:focus-visible {
 
 .hero {
   position: relative;
-  display: grid;
+  display: flex;
   min-height: min(850px, 100svh);
-  grid-template-columns: 1.08fr 0.92fr;
   align-items: stretch;
-  padding-top: 96px;
-  padding-bottom: 68px;
+  overflow: hidden;
+  padding: 96px 0 68px;
 }
 
 .hero-copy {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
-  padding: 2.5rem clamp(1.25rem, 3vw, 3.25rem) 2.5rem 0;
+  width: 100%;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
 }
 
 .hero-copy > div {
   width: 100%;
+  max-width: 900px;
 }
 
 .eyebrow {
@@ -172,9 +184,10 @@ textarea:focus-visible {
 }
 
 .hero h1 {
-  max-width: 620px;
-  font-size: clamp(3.1rem, 4.7vw, 5.3rem);
-  line-height: 0.99;
+  max-width: 950px;
+  color: var(--white);
+  font-size: clamp(3.5rem, 7.2vw, 7.25rem);
+  line-height: 0.94;
 }
 
 h1 em,
@@ -183,10 +196,18 @@ h2 em {
   font-weight: 400;
 }
 
+.hero h1 em {
+  color: #e2d0b1;
+}
+
+.hero .eyebrow {
+  color: rgb(255 255 255 / 80%);
+}
+
 .hero-description {
-  max-width: 420px;
+  max-width: 470px;
   margin: 1.7rem 0 0;
-  color: #6f6a61;
+  color: rgb(255 255 255 / 84%);
   font-size: 14px;
   line-height: 1.9;
 }
@@ -197,6 +218,25 @@ h2 em {
   align-items: center;
   gap: 1.5rem;
   margin-top: 2rem;
+}
+
+.hero .button-dark {
+  color: var(--charcoal);
+  background: var(--white);
+}
+
+.hero .button-dark:hover {
+  border-color: var(--white);
+  color: var(--white);
+  background: transparent;
+}
+
+.hero .text-link {
+  color: var(--white);
+}
+
+.hero .text-link:hover {
+  color: #e2d0b1;
 }
 
 .button {
@@ -237,73 +277,48 @@ h2 em {
 
 .affiliation-line {
   margin: 3.8rem 0 0;
-  color: #777168;
+  color: rgb(255 255 255 / 72%);
   font-size: 10px;
   letter-spacing: 0.03em;
 }
 
 .affiliation-line strong {
-  color: var(--charcoal);
+  color: var(--white);
   font-weight: 600;
 }
 
 .hero-visual {
-  position: relative;
-  min-height: 530px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  background: #b0a897;
+  background: #304b5b;
 }
 
 .hero-image {
   object-fit: cover;
   object-position: center;
+  filter: brightness(1.15);
   animation: image-arrive 1s ease-out both;
 }
 
 .hero-image-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(22 26 28 / 4%) 15%, rgb(22 26 28 / 36%) 100%);
+  background:
+    linear-gradient(90deg, rgb(15 25 32 / 66%) 0%, rgb(15 25 32 / 40%) 45%, rgb(15 25 32 / 10%) 100%),
+    linear-gradient(0deg, rgb(15 25 32 / 25%), transparent 42%);
   pointer-events: none;
-}
-
-.image-index {
-  position: absolute;
-  top: 1.5rem;
-  left: 1.5rem;
-  color: var(--white);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-}
-
-.image-caption {
-  position: absolute;
-  right: clamp(1.5rem, 4vw, 3.5rem);
-  bottom: clamp(1.5rem, 4vw, 3.5rem);
-  left: clamp(1.5rem, 4vw, 3.5rem);
-  margin: 0;
-  color: var(--white);
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 2.7vw, 2.8rem);
-  letter-spacing: -0.025em;
-}
-
-.image-caption span {
-  display: block;
-  margin-top: 0.6rem;
-  font-family: var(--sans);
-  font-size: 10px;
-  letter-spacing: 0.04em;
 }
 
 .hero-scroll {
   position: absolute;
+  z-index: 1;
   bottom: 25px;
   left: clamp(1.5rem, 7.2vw, 7.5rem);
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  color: #777168;
+  color: rgb(255 255 255 / 76%);
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1085,25 +1100,17 @@ h2 em {
 @keyframes image-arrive {
   from {
     opacity: 0.7;
-    transform: scale(1.02);
+    transform: scale(1.12);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1.08);
   }
 }
 
 @media (max-width: 1000px) {
-  .hero {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .hero-copy {
-    padding-right: 1rem;
-  }
-
   .hero h1 {
-    font-size: clamp(2.6rem, 5vw, 3.8rem);
+    font-size: clamp(3.5rem, 8vw, 5.6rem);
   }
 
   .property-title-row {
@@ -1156,6 +1163,7 @@ h2 em {
     z-index: 12;
     display: grid;
     place-items: center;
+    color: var(--white);
   }
 
   .primary-nav {
@@ -1167,8 +1175,11 @@ h2 em {
     align-items: stretch;
     flex-direction: column;
     gap: 0;
+    border: 0;
+    border-radius: 0 0 16px 16px;
     padding: 5.5rem 1.5rem 1.5rem;
-    background: var(--ivory);
+    color: var(--white);
+    background: rgb(25 34 40 / 97%);
     box-shadow: 0 12px 20px rgb(40 37 30 / 8%);
   }
 
@@ -1188,18 +1199,17 @@ h2 em {
   }
 
   .hero {
-    min-height: 0;
-    grid-template-columns: 1fr;
-    padding-top: 75px;
-    padding-bottom: 3.6rem;
+    min-height: min(820px, 100svh);
+    padding: 75px 0 3.6rem;
   }
 
   .hero-copy {
-    padding: 4.8rem 0 3rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
   }
 
   .hero h1 {
-    font-size: clamp(3.2rem, 11vw, 5.3rem);
+    font-size: clamp(3rem, 10.5vw, 5rem);
   }
 
   .hero-description {
@@ -1212,8 +1222,13 @@ h2 em {
   }
 
   .hero-visual {
-    min-height: 0;
-    aspect-ratio: 1.15;
+    background-position: 58% center;
+  }
+
+  .hero-image-shade {
+    background:
+      linear-gradient(90deg, rgb(15 25 32 / 68%) 0%, rgb(15 25 32 / 38%) 100%),
+      linear-gradient(0deg, rgb(15 25 32 / 30%), rgb(15 25 32 / 15%));
   }
 
   .hero-scroll {
@@ -1334,6 +1349,10 @@ h2 em {
 }
 
 @media (max-width: 480px) {
+  .hero h1 {
+    font-size: clamp(2.35rem, 9.8vw, 2.75rem);
+  }
+
   .hero-actions {
     gap: 1rem;
   }
