@@ -142,9 +142,9 @@ textarea:focus-visible {
   z-index: 1;
   display: grid;
   width: 100%;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(1rem, 2vw, 2rem);
   padding-top: 2.5rem;
   padding-bottom: 2.5rem;
 }
@@ -291,8 +291,8 @@ h2 em {
 
 .hero-video-panel {
   width: 100%;
-  max-width: 290px;
-  justify-self: end;
+  max-width: 390px;
+  justify-self: start;
   border: 1px solid rgb(255 255 255 / 30%);
   padding: 0.7rem;
   background: rgb(17 29 37 / 55%);
@@ -321,7 +321,7 @@ h2 em {
 .hero-feature-video {
   display: block;
   width: 100%;
-  max-height: min(47svh, 390px);
+  max-height: min(56svh, 500px);
   aspect-ratio: 9 / 14;
   background: #101820;
   object-fit: cover;
@@ -1199,6 +1199,7 @@ h2 em {
 
   .hero-video-panel {
     max-width: 245px;
+    justify-self: end;
   }
 
   .hero-feature-video {
@@ -1319,7 +1320,7 @@ h2 em {
   .hero-video-panel {
     display: grid;
     max-width: 420px;
-    grid-template-columns: minmax(100px, 132px) minmax(0, 1fr);
+    grid-template-columns: minmax(120px, 145px) minmax(0, 1fr);
     align-items: center;
     justify-self: start;
     column-gap: 0.85rem;
@@ -1485,7 +1486,7 @@ h2 em {
 
   .hero-video-panel {
     max-width: 360px;
-    grid-template-columns: minmax(92px, 112px) minmax(0, 1fr);
+    grid-template-columns: minmax(112px, 135px) minmax(0, 1fr);
   }
 
   .hero-actions {
