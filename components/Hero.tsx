@@ -56,14 +56,14 @@ export default function Hero() {
             controls
             playsInline
             preload="metadata"
-            aria-label="Featured real estate property video"
+            aria-label="The Wave Towers property video"
           >
             <source src="/videos/video.mp4" type="video/mp4" />
             Your browser does not support embedded video.
           </video>
           <p className="hero-video-caption">
-            Featured Property
-            <span>Watch the property tour</span>
+            The Wave Towers
+            <span>Featured property</span>
           </p>
         </Reveal>
       </div>
