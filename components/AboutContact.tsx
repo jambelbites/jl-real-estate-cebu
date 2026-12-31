@@ -172,6 +172,7 @@ export default function AboutContact() {
                 <option>Townhouse</option>
                 <option>Residential Lots</option>
                 <option>Apartment Building</option>
+                <option>Warehouse</option>
                 <option>Not sure yet</option>
               </select>
             </label>

@@ -3,7 +3,8 @@ export type PropertyCategory =
   | "Condominium"
   | "Townhouse"
   | "Residential Lots"
-  | "Apartment Building";
+  | "Apartment Building"
+  | "Warehouse";
 
 export type PropertyStatus = "available" | "sold";
 
@@ -33,6 +34,47 @@ export type Property = {
 };
 
 export const properties: Property[] = [
+  {
+    slug: "mandaue-cebu-port-warehouse-for-lease",
+    name: "523 sqm Warehouse near Cebu Port",
+    location: "Mandaue City, Cebu",
+    category: "Warehouse",
+    images: [
+      {
+        src: "/images/warehouse1.jpg",
+        alt: "Interior of a high-ceiling concrete warehouse",
+      },
+      {
+        src: "/images/warehouse.jpg",
+        alt: "Well-lit warehouse interior with an even concrete floor",
+      },
+    ],
+    priceLabel: "₱167,360/month · ₱320/sqm",
+    bedrooms: null,
+    bedroomLabel: "For lease",
+    bathrooms: null,
+    floorArea: 523,
+    lotArea: null,
+    status: "available",
+    description:
+      "A secure, flood-free warehouse for storage in Mandaue City, conveniently located near the Cebu Port Authority.",
+    highlights: [
+      "523 sqm leasable area",
+      "High ceiling with well-lit interiors",
+      "Advertised as flood-free",
+      "24/7 security",
+      "Even flooring and concrete structure",
+      "Single-phase electricity and an in-unit CR",
+      "No CUSA fee",
+      "Monthly rent: ₱320/sqm, or ₱167,360; VAT-exclusive and less applicable EWT",
+      "Lease terms: three months' advance and three months' deposit",
+      "One-year minimum contract; postdated checks required",
+      "Strictly for storage purposes only",
+    ],
+    note: "Confirm current availability and lease terms with John Loyd.",
+    isPlaceholder: false,
+    isFeatured: true,
+  },
   {
     slug: "aduna-beach-villas",
     name: "Aduna Beach Villas — 1-Bedroom Villa",
