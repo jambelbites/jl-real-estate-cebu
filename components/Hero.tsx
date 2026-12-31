@@ -56,14 +56,14 @@ export default function Hero() {
             controls
             playsInline
             preload="metadata"
-            aria-label="Own Your Private Villa at The Mentigi Point"
+            aria-label="Featured real estate property video"
           >
-            <source src="/videos/mentigi-point.mp4" type="video/mp4" />
+            <source src="/videos/video.mp4" type="video/mp4" />
             Your browser does not support embedded video.
           </video>
           <p className="hero-video-caption">
-            Own Your Private Villa
-            <span>at The Mentigi Point</span>
+            Featured Property
+            <span>Watch the property tour</span>
           </p>
         </Reveal>
       </div>
