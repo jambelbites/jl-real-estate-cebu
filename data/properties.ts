@@ -56,7 +56,7 @@ export const properties: Property[] = [
     lotArea: 550,
     status: "available",
     description:
-      "A 550 sqm residential lot about 10 meters from the main highway, with access to public transportation and nearby Capitol-area destinations.",
+      "Could a well-connected Capitol-area address give your next development the visibility it needs? This 550 sqm lot sits about 10 meters from the main highway, with public transportation and key destinations nearby.",
     highlights: [
       "550 sqm lot area",
       "About 10 meters from the main highway and near a jeepney line",
@@ -90,7 +90,7 @@ export const properties: Property[] = [
     lotArea: 125,
     status: "available",
     description:
-      "A semi-furnished, single-detached home in Lapu-Lapu City, offered at a reduced rush-sale price for cash buyers.",
+      "Looking for a spacious Lapu-Lapu home at a sharply reduced asking price? This semi-furnished, single-detached property is offered at ₱9M net for cash buyers—could this be the opportunity you have been waiting for?",
     highlights: [
       "Previous asking price: ₱14,000,000",
       "Current advertised rush-sale price: ₱9,000,000 net",
@@ -127,7 +127,7 @@ export const properties: Property[] = [
     lotArea: 254,
     status: "available",
     description:
-      "A spacious gated home with an overlooking upper-level design, private third-floor gym, and a second-floor balcony.",
+      "What would your daily routine look like with a private gym upstairs and a balcony just below? This spacious, gated Pacific Villa home brings its living and entertainment spaces across three levels.",
     highlights: [
       "254 sqm lot area and 310 sqm floor area",
       "Four bedrooms: one on the ground floor and three on the upper floor",
@@ -161,7 +161,7 @@ export const properties: Property[] = [
     lotArea: 75,
     status: "available",
     description:
-      "A fully furnished single-attached home with parking for two cars in the high-ground Belize North community.",
+      "Could a furnished home in Consolacion make your next move simpler? This Belize North single-attached property offers three bedrooms, two-car parking, and two price options: assume at ₱6.5M or buy at ₱8.5M.",
     highlights: [
       "Listing code: CEB-20014",
       "75 sqm lot area and 93 sqm floor area",
@@ -200,7 +200,7 @@ export const properties: Property[] = [
     lotArea: null,
     status: "available",
     description:
-      "A secure, flood-free warehouse for storage in Mandaue City, conveniently located near the Cebu Port Authority.",
+      "Could your business use a secure 523 sqm storage base close to Cebu Port? This Mandaue warehouse offers high ceilings, 24/7 security, and a stated monthly rent of ₱167,360, VAT-exclusive.",
     highlights: [
       "523 sqm leasable area",
       "High ceiling with well-lit interiors",
@@ -236,7 +236,7 @@ export const properties: Property[] = [
     lotArea: 180,
     status: "available",
     description:
-      "A ready-for-occupancy beach villa that has never been occupied, inside the Aduna Beach Villas subdivision in Danao City.",
+      "What if your next home came with a beach, pool, and clubhouse within the subdivision? This never-occupied, ready-for-occupancy one-bedroom villa in Danao City is listed at ₱10.5M net.",
     highlights: [
       "One-bedroom villa with toilet and bath",
       "180 sqm lot area and 107 sqm floor area",
@@ -272,7 +272,7 @@ export const properties: Property[] = [
     lotArea: null,
     status: "available",
     description:
-      "Own a vacation home or investment property in Moalboal, with its beaches, adventures, and getaways nearby.",
+      "Could your favorite Moalboal getaway become a place of your own? Explore resort-inspired condominium units near the Sardine Run, Panagsama Beach, and Basdaku, with indicative prices from ₱4.5M.",
     highlights: [
       "Resort-inspired condominium living",
       "Near the famous Sardine Run and Panagsama Beach",
@@ -303,7 +303,7 @@ export const properties: Property[] = [
     lotArea: null,
     status: "available",
     description:
-      "Tower 4, Option 3A. Spread the downpayment over 59 months for this beachfront studio, with a one-bedroom option also available.",
+      "Wondering whether beachfront ownership can fit a more gradual payment plan? This Tower 4 studio has a ₱50,000 reservation fee and a sample downpayment spread over 59 months; a one-bedroom option is also available.",
     highlights: [
       "Studio T403.003 · 23.54 sqm",
       "Total contract price: ₱6,265,512",
@@ -337,7 +337,7 @@ export const properties: Property[] = [
     lotArea: 120,
     status: "available",
     description:
-      "A bright, east-facing home in a low-density, exclusive subdivision with wide roads, designed for comfort and natural airflow.",
+      "Looking for a home with room for family life and a generous two-car garage? This east-facing Metropolis 2 residence offers 184 sqm of total floor area in a low-density subdivision with wide roads.",
     highlights: [
       "Ongoing construction · ready for occupancy by April 2027",
       "184 sqm total floor area: 112 sqm building plus 72 sqm parking and outdoor space",
@@ -373,7 +373,7 @@ export const properties: Property[] = [
     lotArea: 47,
     status: "sold",
     description:
-      "An elevated corner townhouse with mountain and sea views in Preciousville Subdivision, near Kishanta Subdivision.",
+      "Was this the kind of elevated corner home you had in mind? This Preciousville townhouse has been marked sold. Ask John Loyd about similar opportunities around Talisay City.",
     highlights: [
       "Two-storey corner house and lot",
       "47 sqm lot area",
@@ -412,7 +412,7 @@ export const properties: Property[] = [
     lotArea: null,
     status: "available",
     description:
-      "An 80-hectare highland residential community by Duros Land, set in an elevated ridge location surrounded by greenery and mountain views.",
+      "Could an elevated address be the right foundation for your future home? Lataban Estates is an 80-hectare highland community by Duros Land, with indicative lot options from 350 to 1,000 sqm.",
     highlights: [
       "Residential lots in an elevated highland community",
       "350 sqm — indicative price ₱5.8M",
@@ -442,7 +442,7 @@ export const properties: Property[] = [
     lotArea: 1665,
     status: "available",
     description:
-      "A seven-unit apartment compound with existing rental units and vacant space for potential expansion.",
+      "What could an established seven-unit apartment compound mean for your next investment move? Villa Rufina combines existing units with vacant space for potential expansion in Consolacion.",
     highlights: [
       "Titled lot area: 1,665 sqm",
       "Total floor area: 250 sqm",
