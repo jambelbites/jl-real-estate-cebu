@@ -37,6 +37,50 @@ export type Property = {
 
 export const properties: Property[] = [
   {
+    slug: "garden-bloom-villas-liloan-home",
+    name: "Single-Detached House in Liloan",
+    location: "Garden Bloom Villas, Cotcot, Liloan, Cebu",
+    locationArea: "Liloan",
+    listedAt: "2027-01-02T19:45:00+08:00",
+    category: "House & Lot",
+    images: [
+      {
+        src: "/images/garden-bloom-villas-liloan.jpg",
+        alt: "Single-detached house at Garden Bloom Villas in Cotcot, Liloan",
+      },
+      {
+        src: "/images/garden-bloom-villas-liloan1.jpg",
+        alt: "Additional exterior view of the Liloan house",
+      },
+      {
+        src: "/images/garden-bloom-villas-liloan2.jpg",
+        alt: "Additional view of the Garden Bloom Villas property",
+      },
+    ],
+    priceLabel: "₱5.1M",
+    bedrooms: 2,
+    bathrooms: 2,
+    floorArea: null,
+    lotArea: 120,
+    status: "available",
+    description:
+      "Could this be the move-in-ready home that gives your family more space, without giving up convenient access to Liloan? Garden Bloom Villas sits in Cotcot, with the national highway only a short three-minute walk away.",
+    highlights: [
+      "120 sqm lot area",
+      "Two bedrooms and two bathrooms",
+      "One extra open room, suitable as a walk-in closet",
+      "Balcony, spacious backyard, and garage",
+      "Three-minute walk to the national highway",
+      "HOA dues for 2027 paid",
+      "Real property tax for 2027 paid",
+      "Titled property",
+      "Near Jubay Wet Market, Gaisano Grand Mall Liloan, Bay Mall Liloan, and Liloan Municipal Hall",
+      "Convenient to schools, pharmacies, and convenience stores",
+    ],
+    note: "Selling price: ₱5,100,000. Confirm current availability and property details directly with the agent.",
+    isPlaceholder: false,
+  },
+  {
     slug: "capitol-cebu-residential-lot",
     name: "Capitol Cebu Residential Lot",
     location: "Near Cebu Provincial Capitol, Cebu City",
