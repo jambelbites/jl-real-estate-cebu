@@ -4,7 +4,13 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Bath, BedDouble, Maximize2, MapPin, Pin, X } from "lucide-react";
 import { motion } from "framer-motion";
-import { properties, type Property, type PropertyCategory, type PropertyStatus } from "@/data/properties";
+import {
+  properties,
+  type Property,
+  type PropertyCategory,
+  type PropertyImage,
+  type PropertyStatus,
+} from "@/data/properties";
 import Reveal from "@/components/Reveal";
 
 const categories: Array<"All" | PropertyCategory> = [
@@ -25,7 +31,9 @@ export default function PropertyListings() {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const [status, setStatus] = useState<PropertyStatus>("available");
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
+  const [activeImage, setActiveImage] = useState<PropertyImage | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const imageDialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,6 +42,13 @@ export default function PropertyListings() {
     if (!selectedProperty && dialog.open) dialog.close();
   }, [selectedProperty]);
 
+  useEffect(() => {
+    const dialog = imageDialogRef.current;
+    if (!dialog) return;
+    if (activeImage && !dialog.open) dialog.showModal();
+    if (!activeImage && dialog.open) dialog.close();
+  }, [activeImage]);
+
   const visibleProperties = properties
     .filter(
       (property) =>
@@ -41,7 +56,12 @@ export default function PropertyListings() {
     )
     .sort((first, second) => Number(second.isFeatured === true) - Number(first.isFeatured === true));
 
+  function closeImage() {
+    setActiveImage(null);
+  }
+
   function closeDetails() {
+    closeImage();
     setSelectedProperty(null);
   }
 
@@ -223,23 +243,29 @@ export default function PropertyListings() {
               className={`dialog-image${selectedProperty.images.length > 1 ? " has-gallery" : ""}`}
             >
               {selectedProperty.images.map((image) => (
-            <div className="dialog-image-item" key={image.src}>
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(max-width: 760px) 90vw, 45vw"
-              />
-            </div>
+                <button
+                  className="dialog-image-item"
+                  key={image.src}
+                  type="button"
+                  aria-label={`Open image: ${image.alt}`}
+                  onClick={() => setActiveImage(image)}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 760px) 45vw, 22vw"
+                  />
+                </button>
               ))}
               <span
                 className={`property-badge${selectedProperty.isPlaceholder ? " is-placeholder" : ""}`}
               >
-            {selectedProperty.isPlaceholder
-              ? "Sample · not a real listing"
-              : selectedProperty.status === "sold"
-                ? "Sold"
-                : "Available"}
+                {selectedProperty.isPlaceholder
+                  ? "Sample · not a real listing"
+                  : selectedProperty.status === "sold"
+                    ? "Sold"
+                    : "Available"}
               </span>
               <button
                 className="dialog-close"
@@ -287,6 +313,29 @@ export default function PropertyListings() {
                 Ask about this property <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
+          </div>
+        )}
+      </dialog>
+      <dialog
+        className="image-lightbox"
+        ref={imageDialogRef}
+        aria-label={activeImage?.alt ?? "Property image preview"}
+        onClose={closeImage}
+        onClick={(event) => {
+          if (event.target === imageDialogRef.current) closeImage();
+        }}
+      >
+        {activeImage && (
+          <div className="image-lightbox-content">
+            <Image src={activeImage.src} alt={activeImage.alt} fill sizes="96vw" />
+            <button
+              className="image-lightbox-close"
+              type="button"
+              aria-label="Close image preview"
+              onClick={closeImage}
+            >
+              <X size={20} />
+            </button>
           </div>
         )}
       </dialog>

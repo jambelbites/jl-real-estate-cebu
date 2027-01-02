@@ -709,8 +709,10 @@ h2 em {
   position: relative;
   display: grid;
   grid-template-columns: 1fr;
-  min-height: 400px;
-  background: #d7d1c7;
+  align-self: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 1rem;
 }
 
 .dialog-image.has-gallery {
@@ -719,19 +721,71 @@ h2 em {
 
 .dialog-image-item {
   position: relative;
+  display: block;
   min-width: 0;
-  min-height: 400px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
   background: #d7d1c7;
+  cursor: zoom-in;
 }
 
 .dialog-image-item > img {
-  object-fit: cover;
+  object-fit: contain;
+  transition: transform 220ms ease;
+}
+
+.dialog-image-item:hover > img {
+  transform: scale(1.03);
 }
 
 .dialog-close {
   position: absolute;
   top: 1rem;
   right: 1rem;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 0;
+  color: var(--charcoal);
+  background: var(--ivory);
+  cursor: pointer;
+}
+
+.image-lightbox {
+  width: min(96vw, 1200px);
+  height: min(92vh, 900px);
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  border: 0;
+  padding: 3.25rem 1rem 1rem;
+  color: var(--white);
+  background: #181818;
+}
+
+.image-lightbox::backdrop {
+  background: rgb(10 10 10 / 88%);
+  backdrop-filter: blur(3px);
+}
+
+.image-lightbox-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.image-lightbox-content > img {
+  object-fit: contain;
+}
+
+.image-lightbox-close {
+  position: absolute;
+  z-index: 1;
+  top: -2.6rem;
+  right: 0;
   display: grid;
   width: 38px;
   height: 38px;
@@ -1423,11 +1477,9 @@ h2 em {
 
   .dialog-image {
     min-height: 0;
-    aspect-ratio: 1.4;
-  }
-
-  .dialog-image-item {
-    min-height: 0;
+    align-self: stretch;
+    aspect-ratio: auto;
+    padding: 1rem;
   }
 
   .dialog-copy {
