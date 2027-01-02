@@ -535,6 +535,42 @@ h2 em {
   margin-top: 2rem;
 }
 
+.listing-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+.listing-more-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  border: 1px solid var(--beige);
+  padding: 0.75rem 1.1rem;
+  color: var(--charcoal);
+  background: var(--white);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.listing-more-button:hover {
+  border-color: var(--charcoal);
+  color: var(--white);
+  background: var(--charcoal);
+}
+
+.listing-more-button:focus-visible {
+  outline: 2px solid var(--charcoal);
+  outline-offset: 3px;
+}
+
 .property-card {
   min-width: 0;
 }

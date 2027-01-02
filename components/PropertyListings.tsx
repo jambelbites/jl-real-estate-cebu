@@ -2,7 +2,17 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Bath, BedDouble, Maximize2, MapPin, Pin, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Bath,
+  BedDouble,
+  ChevronDown,
+  ChevronUp,
+  Maximize2,
+  MapPin,
+  Pin,
+  X,
+} from "lucide-react";
 import { motion } from "framer-motion";
 import {
   properties,
@@ -23,6 +33,8 @@ const categories: Array<"All" | PropertyCategory> = [
   "Warehouse",
 ];
 
+const initialPropertyCount = 6;
+
 const listingDateFormatter = new Intl.DateTimeFormat("en-PH", {
   day: "numeric",
   month: "short",
@@ -42,6 +54,7 @@ export default function PropertyListings() {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const [status, setStatus] = useState<PropertyStatus>("available");
   const [locationArea, setLocationArea] = useState("all");
+  const [showAllProperties, setShowAllProperties] = useState(false);
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [activeImage, setActiveImage] = useState<PropertyImage | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -74,6 +87,9 @@ export default function PropertyListings() {
       const featuredOrder = Number(second.isFeatured === true) - Number(first.isFeatured === true);
       return featuredOrder || Date.parse(second.listedAt) - Date.parse(first.listedAt);
     });
+  const displayedProperties = showAllProperties
+    ? visibleProperties
+    : visibleProperties.slice(0, initialPropertyCount);
 
   function closeImage() {
     setActiveImage(null);
@@ -115,6 +131,7 @@ export default function PropertyListings() {
               onClick={() => {
                 setStatus(item);
                 setLocationArea("all");
+                setShowAllProperties(false);
               }}
             >
               {item === "available" ? "Available" : "Sold properties"}
@@ -132,6 +149,7 @@ export default function PropertyListings() {
                 onClick={() => {
                   setCategory(item);
                   setLocationArea("all");
+                  setShowAllProperties(false);
                 }}
               >
                 {item}
@@ -145,7 +163,10 @@ export default function PropertyListings() {
               aria-label="Filter listings by location"
               value={locationArea}
               disabled={locationOptions.length < 2}
-              onChange={(event) => setLocationArea(event.currentTarget.value)}
+              onChange={(event) => {
+                setLocationArea(event.currentTarget.value);
+                setShowAllProperties(false);
+              }}
             >
               <option value="all">All locations</option>
               {locationOptions.map((item) => (
@@ -166,7 +187,7 @@ export default function PropertyListings() {
           aria-labelledby={`tab-${status}`}
           aria-live="polite"
         >
-          {visibleProperties.map((property, index) => (
+          {displayedProperties.map((property, index) => (
             <motion.article
               className="property-card"
               key={property.slug}
@@ -274,6 +295,27 @@ export default function PropertyListings() {
                   : "Check back soon, or get in touch and tell John Loyd what you are looking for."}
             </p>
           </div>
+        </div>
+      )}
+
+      {visibleProperties.length > initialPropertyCount && (
+        <div className="listing-more">
+          <button
+            className="listing-more-button"
+            type="button"
+            aria-controls="listing-panel"
+            aria-expanded={showAllProperties}
+            onClick={() => setShowAllProperties((showAll) => !showAll)}
+          >
+            {showAllProperties
+              ? "Show fewer listings"
+              : `See all ${visibleProperties.length} listings`}
+            {showAllProperties ? (
+              <ChevronUp size={16} aria-hidden="true" />
+            ) : (
+              <ChevronDown size={16} aria-hidden="true" />
+            )}
+          </button>
         </div>
       )}
 
