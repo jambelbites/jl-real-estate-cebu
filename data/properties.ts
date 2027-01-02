@@ -255,7 +255,6 @@ export const properties: Property[] = [
     ],
     note: "Selling price: ₱10.5M net. Message John Loyd for more details and a viewing schedule.",
     isPlaceholder: false,
-    isFeatured: true,
   },
   {
     slug: "sardinela-resort-residences",
