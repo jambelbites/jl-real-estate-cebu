@@ -17,6 +17,7 @@ export type Property = {
   slug: string;
   name: string;
   location: string;
+  listedAt: string;
   category: PropertyCategory;
   images: PropertyImage[];
   priceLabel: string | null;
@@ -38,6 +39,7 @@ export const properties: Property[] = [
     slug: "capitol-cebu-residential-lot",
     name: "Capitol Cebu Residential Lot",
     location: "Near Cebu Provincial Capitol, Cebu City",
+    listedAt: "2027-01-02T17:37:05+08:00",
     category: "Residential Lots",
     images: [
       {
@@ -72,6 +74,7 @@ export const properties: Property[] = [
     slug: "villa-illuminada-lapu-lapu",
     name: "Villa Illuminada Single-Detached Home",
     location: "Villa Illuminada, Lapu-Lapu City, Cebu",
+    listedAt: "2027-01-02T17:37:05+08:00",
     category: "House & Lot",
     images: [
       {
@@ -109,6 +112,7 @@ export const properties: Property[] = [
     slug: "pacific-villa-pajac-home",
     name: "Pacific Villa Home with Private Third-Floor Gym",
     location: "Pacific Villa 1, Pajac, Lapu-Lapu City, Cebu",
+    listedAt: "2027-01-02T17:37:05+08:00",
     category: "House & Lot",
     images: [
       {
@@ -143,6 +147,7 @@ export const properties: Property[] = [
     slug: "belize-north-nangka-consolacion",
     name: "Belize North Single-Attached Home",
     location: "Belize North, Nangka, Consolacion, Cebu",
+    listedAt: "2027-01-02T17:37:05+08:00",
     category: "House & Lot",
     images: [
       {
@@ -181,6 +186,7 @@ export const properties: Property[] = [
     slug: "mandaue-cebu-port-warehouse-for-lease",
     name: "523 sqm Warehouse near Cebu Port",
     location: "Mandaue City, Cebu",
+    listedAt: "2027-01-01T01:11:33+08:00",
     category: "Warehouse",
     images: [
       {
@@ -222,6 +228,7 @@ export const properties: Property[] = [
     slug: "aduna-beach-villas",
     name: "Aduna Beach Villas — 1-Bedroom Villa",
     location: "Brgy. Guinsay, Danao City, Cebu",
+    listedAt: "2026-12-26T14:51:00+08:00",
     category: "House & Lot",
     images: [
       {
@@ -254,6 +261,7 @@ export const properties: Property[] = [
     slug: "sardinela-resort-residences",
     name: "Sardinela Resort & Residences",
     location: "Brgy. Tunga, Moalboal, Cebu",
+    listedAt: "2026-12-24T23:16:57+08:00",
     category: "Condominium",
     images: [
       {
@@ -288,6 +296,7 @@ export const properties: Property[] = [
     slug: "mactan-tower-4-beachfront-studio",
     name: "Tower 4 Beachfront Studio",
     location: "Mactan, Cebu",
+    listedAt: "2026-12-24T23:16:57+08:00",
     category: "Condominium",
     images: [
       {
@@ -323,6 +332,7 @@ export const properties: Property[] = [
     slug: "metropolis-2-single-attached-home",
     name: "Modern Single-Attached House & Lot",
     location: "Metropolis 2, Talamban, Cebu City",
+    listedAt: "2026-12-24T23:16:57+08:00",
     category: "House & Lot",
     images: [
       {
@@ -355,6 +365,7 @@ export const properties: Property[] = [
     slug: "preciousville-corner-townhouse",
     name: "Corner Townhouse with Sea View",
     location: "Preciousville Subdivision, Lagtang, Talisay City, Cebu",
+    listedAt: "2026-12-26T13:59:10+08:00",
     category: "Townhouse",
     images: [
       {
@@ -394,6 +405,7 @@ export const properties: Property[] = [
     slug: "lataban-estates-residential-lots",
     name: "Lataban Estates",
     location: "Barangay Lataban, Liloan, Cebu",
+    listedAt: "2026-12-26T13:59:10+08:00",
     category: "Residential Lots",
     images: [
       {
@@ -427,6 +439,7 @@ export const properties: Property[] = [
     slug: "villa-rufina-apartment-compound-2",
     name: "Villa Rufina Apartment Compound 2",
     location: "Purok Central, Poblacion Occidental, Consolacion, Cebu",
+    listedAt: "2026-12-26T14:09:11+08:00",
     category: "Apartment Building",
     images: [
       {
@@ -462,6 +475,7 @@ export const properties: Property[] = [
     slug: "saekyung-marigondon-studio-unit",
     name: "26 sqm Studio Unit at Saekyung Marigondon",
     location: "Saekyung Marigondon, Phase 2 (13th Floor)",
+    listedAt: "2027-01-02T18:11:43+08:00",
     category: "Condominium",
     images: [
       {
@@ -497,6 +511,7 @@ export const properties: Property[] = [
     slug: "mandaue-500sqm-warehouse-for-lease",
     name: "500 sqm Warehouse for Lease",
     location: "Mandaue City, Cebu",
+    listedAt: "2027-01-02T18:11:43+08:00",
     category: "Warehouse",
     images: [
       {
@@ -531,6 +546,7 @@ export const properties: Property[] = [
     slug: "mactan-airport-commercial-warehouse",
     name: "900 sqm Commercial Warehouse near Mactan Airport",
     location: "Mactan Airport vicinity, Cebu",
+    listedAt: "2027-01-02T18:11:43+08:00",
     category: "Warehouse",
     images: [
       {
@@ -575,6 +591,7 @@ export const properties: Property[] = [
     slug: "cebu-city-port-936sqm-warehouse",
     name: "936 sqm Warehouse — Cebu City Port Area",
     location: "Cebu City Port Area",
+    listedAt: "2027-01-02T18:11:43+08:00",
     category: "Warehouse",
     images: [
       {
@@ -614,6 +631,7 @@ export const properties: Property[] = [
     slug: "mandaue-9743sqm-industrial-warehouse",
     name: "9,743 sqm Warehouse for Lease",
     location: "Mandaue City, Cebu",
+    listedAt: "2027-01-02T18:11:43+08:00",
     category: "Warehouse",
     images: [
       {

@@ -23,8 +23,19 @@ const categories: Array<"All" | PropertyCategory> = [
   "Warehouse",
 ];
 
+const listingDateFormatter = new Intl.DateTimeFormat("en-PH", {
+  day: "numeric",
+  month: "short",
+  timeZone: "Asia/Manila",
+  year: "numeric",
+});
+
 function formatSpecification(value: number | null, suffix = "") {
   return value === null ? "To be confirmed" : `${value}${suffix}`;
+}
+
+function formatListingDate(value: string) {
+  return listingDateFormatter.format(new Date(value));
 }
 
 export default function PropertyListings() {
@@ -54,7 +65,10 @@ export default function PropertyListings() {
       (property) =>
         property.status === status && (category === "All" || property.category === category),
     )
-    .sort((first, second) => Number(second.isFeatured === true) - Number(first.isFeatured === true));
+    .sort((first, second) => {
+      const featuredOrder = Number(second.isFeatured === true) - Number(first.isFeatured === true);
+      return featuredOrder || Date.parse(second.listedAt) - Date.parse(first.listedAt);
+    });
 
   function closeImage() {
     setActiveImage(null);
@@ -163,11 +177,14 @@ export default function PropertyListings() {
               <div className="property-copy">
                 <div className="property-type-line">
                   <span>{property.category}</span>
-                  <span className="property-location">
-                    <MapPin size={13} aria-hidden="true" />
-                    {property.location}
-                  </span>
+                  <time className="property-listed-date" dateTime={property.listedAt}>
+                    Listed on site · {formatListingDate(property.listedAt)}
+                  </time>
                 </div>
+                <span className="property-location">
+                  <MapPin size={13} aria-hidden="true" />
+                  {property.location}
+                </span>
                 <div className="property-title-row">
                   <h3>{property.name}</h3>
                   <p className="property-price">
@@ -280,6 +297,12 @@ export default function PropertyListings() {
               <p className="dialog-location">
                 <MapPin size={15} aria-hidden="true" />
                 {selectedProperty.location}
+              </p>
+              <p className="dialog-listed-date">
+                Listed on site:{" "}
+                <time dateTime={selectedProperty.listedAt}>
+                  {formatListingDate(selectedProperty.listedAt)}
+                </time>
               </p>
               <p className="dialog-price">{selectedProperty.priceLabel ?? "Price upon inquiry"}</p>
               <p className="dialog-description">{selectedProperty.description}</p>
