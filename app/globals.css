@@ -684,9 +684,9 @@ h2 em {
 }
 
 .property-dialog {
-  width: min(1440px, calc(100vw - 1rem));
-  height: min(94vh, 1000px);
-  height: min(94dvh, 1000px);
+  width: min(1050px, calc(100vw - 3rem));
+  height: min(80vh, 760px);
+  height: min(80dvh, 760px);
   max-width: none;
   max-height: none;
   overflow: hidden;
@@ -1484,9 +1484,9 @@ h2 em {
   }
 
   .property-dialog {
-    width: calc(100vw - 1rem);
-    height: calc(100vh - 1rem);
-    height: calc(100dvh - 1rem);
+    width: calc(100vw - 2rem);
+    height: calc(88vh - 1rem);
+    height: calc(88dvh - 1rem);
   }
 
   .dialog-image {
