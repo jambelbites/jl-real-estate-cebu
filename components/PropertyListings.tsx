@@ -41,6 +41,7 @@ function formatListingDate(value: string) {
 export default function PropertyListings() {
   const [category, setCategory] = useState<(typeof categories)[number]>("All");
   const [status, setStatus] = useState<PropertyStatus>("available");
+  const [locationArea, setLocationArea] = useState("all");
   const [selectedProperty, setSelectedProperty] = useState<Property | null>(null);
   const [activeImage, setActiveImage] = useState<PropertyImage | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -60,11 +61,15 @@ export default function PropertyListings() {
     if (!activeImage && dialog.open) dialog.close();
   }, [activeImage]);
 
-  const visibleProperties = properties
-    .filter(
-      (property) =>
-        property.status === status && (category === "All" || property.category === category),
-    )
+  const matchingProperties = properties.filter(
+    (property) =>
+      property.status === status && (category === "All" || property.category === category),
+  );
+  const locationOptions = Array.from(
+    new Set(matchingProperties.map((property) => property.locationArea)),
+  ).sort((first, second) => first.localeCompare(second));
+  const visibleProperties = matchingProperties
+    .filter((property) => locationArea === "all" || property.locationArea === locationArea)
     .sort((first, second) => {
       const featuredOrder = Number(second.isFeatured === true) - Number(first.isFeatured === true);
       return featuredOrder || Date.parse(second.listedAt) - Date.parse(first.listedAt);
@@ -107,24 +112,49 @@ export default function PropertyListings() {
               id={`tab-${item}`}
               aria-controls="listing-panel"
               aria-selected={status === item}
-              onClick={() => setStatus(item)}
+              onClick={() => {
+                setStatus(item);
+                setLocationArea("all");
+              }}
             >
               {item === "available" ? "Available" : "Sold properties"}
             </button>
           ))}
         </div>
-        <div className="category-filters" aria-label="Filter by property type">
-          {categories.map((item) => (
-            <button
-              key={item}
-              className={`filter-chip${category === item ? " is-active" : ""}`}
-              type="button"
-              aria-pressed={category === item}
-              onClick={() => setCategory(item)}
+        <div className="listing-filter-row">
+          <div className="category-filters" aria-label="Filter by property type">
+            {categories.map((item) => (
+              <button
+                key={item}
+                className={`filter-chip${category === item ? " is-active" : ""}`}
+                type="button"
+                aria-pressed={category === item}
+                onClick={() => {
+                  setCategory(item);
+                  setLocationArea("all");
+                }}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+          <label className="location-filter">
+            <MapPin size={14} aria-hidden="true" />
+            <span>Location</span>
+            <select
+              aria-label="Filter listings by location"
+              value={locationArea}
+              disabled={locationOptions.length < 2}
+              onChange={(event) => setLocationArea(event.currentTarget.value)}
             >
-              {item}
-            </button>
-          ))}
+              <option value="all">All locations</option>
+              {locationOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </div>
 
@@ -239,7 +269,9 @@ export default function PropertyListings() {
             <p>
               {status === "sold"
                 ? "Confirmed sales will appear here once details are provided. No sample transactions are shown."
-                : "Check back soon, or get in touch and tell John Loyd what you are looking for."}
+                : locationArea !== "all"
+                  ? `No properties in ${locationArea} match these filters.`
+                  : "Check back soon, or get in touch and tell John Loyd what you are looking for."}
             </p>
           </div>
         </div>

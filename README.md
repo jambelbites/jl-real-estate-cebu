@@ -21,7 +21,7 @@ npm run start
 
 ## Update the site content
 
-- Edit `data/properties.ts` to add or change property listings and `public/images/` to update their photos. `listedAt` records when a listing was first added to this site (not necessarily when its original advertisement was posted); listings are sorted newest-first, with pinned listings remaining prioritized. Listing details are supplied by the agent; reconfirm pricing and availability before publishing.
+- Edit `data/properties.ts` to add or change property listings and `public/images/` to update their photos. `locationArea` supplies the city or area used by the location filter. `listedAt` records when a listing was first added to this site (not necessarily when its original advertisement was posted); listings are sorted newest-first, with pinned listings remaining prioritized. Listing details are supplied by the agent; reconfirm pricing and availability before publishing.
 - Add genuine, permission-approved reviews to `data/testimonials.ts`; until then the About section displays a labeled placeholder.
 - Edit `data/site.ts` to configure phone, email, Facebook, Messenger, and WhatsApp links. Use a phone number for `phone`, an email address for `email`, and full `https://` URLs for social links. Empty values are intentionally presented as not configured.
 - The About section portrait is served from `public/images/agent-portrait.jpg`. Replace it with the approved agent portrait as needed.
