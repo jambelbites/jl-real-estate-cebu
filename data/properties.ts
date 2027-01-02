@@ -35,6 +35,149 @@ export type Property = {
 
 export const properties: Property[] = [
   {
+    slug: "capitol-cebu-residential-lot",
+    name: "Capitol Cebu Residential Lot",
+    location: "Near Cebu Provincial Capitol, Cebu City",
+    category: "Residential Lots",
+    images: [
+      {
+        src: "/images/capitol-residential-lot.jpg",
+        alt: "Residential lot near the Cebu Provincial Capitol",
+      },
+      {
+        src: "/images/capitol-residential-lot1.jpg",
+        alt: "Additional view of the Capitol Cebu residential lot",
+      },
+    ],
+    priceLabel: "₱45,000/sqm · ₱24.75M total",
+    bedrooms: null,
+    bathrooms: null,
+    floorArea: null,
+    lotArea: 550,
+    status: "available",
+    description:
+      "A 550 sqm residential lot about 10 meters from the main highway, with access to public transportation and nearby Capitol-area destinations.",
+    highlights: [
+      "550 sqm lot area",
+      "About 10 meters from the main highway and near a jeepney line",
+      "Advertised as suitable for apartment or townhouse development",
+      "Advertised as flood-free",
+      "Walking distance to the Cebu Provincial Capitol, public transportation, and Chong Hua Hospital",
+      "₱45,000 per sqm, net of taxes",
+    ],
+    note: "Indicative total at the stated per-sqm price: ₱24,750,000. Confirm current price, title, boundaries, and site details with the agent.",
+    isPlaceholder: false,
+  },
+  {
+    slug: "villa-illuminada-lapu-lapu",
+    name: "Villa Illuminada Single-Detached Home",
+    location: "Villa Illuminada, Lapu-Lapu City, Cebu",
+    category: "House & Lot",
+    images: [
+      {
+        src: "/images/villa-illuminada.jpg",
+        alt: "Single-detached home at Villa Illuminada in Lapu-Lapu City",
+      },
+      {
+        src: "/images/villa-illuminada1.jpg",
+        alt: "Additional view of the Villa Illuminada home",
+      },
+    ],
+    priceLabel: "₱9M net · Cash only",
+    bedrooms: 4,
+    bathrooms: 3,
+    floorArea: 250,
+    lotArea: 125,
+    status: "available",
+    description:
+      "A semi-furnished, single-detached home in Lapu-Lapu City, offered at a reduced rush-sale price for cash buyers.",
+    highlights: [
+      "Previous asking price: ₱14,000,000",
+      "Current advertised rush-sale price: ₱9,000,000 net",
+      "125 sqm lot area and 250 sqm floor area",
+      "Four bedrooms and three toilet-and-bath",
+      "Semi-fully furnished with listed furniture, appliances, and air-conditioning units included",
+      "Two-car carport, gated, and advertised as flood-free",
+      "Subdivision amenities include a swimming pool, basketball court, clubhouse, and CCTV-monitored streets",
+      "Convenient access to schools, hospitals, malls, resorts, Mactan Newtown, and the airport",
+      "Cash buyers only",
+    ],
+    note: "Rush-sale listing subject to property verification and final seller confirmation. Confirm availability and inclusions before proceeding.",
+    isPlaceholder: false,
+  },
+  {
+    slug: "pacific-villa-pajac-home",
+    name: "Pacific Villa Home with Private Third-Floor Gym",
+    location: "Pacific Villa 1, Pajac, Lapu-Lapu City, Cebu",
+    category: "House & Lot",
+    images: [
+      {
+        src: "/images/pacific-villa.jpg",
+        alt: "Gated home at Pacific Villa 1 in Pajac",
+      },
+      {
+        src: "/images/pacific-villa1.jpg",
+        alt: "Additional view of the Pacific Villa home",
+      },
+    ],
+    priceLabel: "₱23M",
+    bedrooms: 4,
+    bathrooms: 3,
+    floorArea: 310,
+    lotArea: 254,
+    status: "available",
+    description:
+      "A spacious gated home with an overlooking upper-level design, private third-floor gym, and a second-floor balcony.",
+    highlights: [
+      "254 sqm lot area and 310 sqm floor area",
+      "Four bedrooms: one on the ground floor and three on the upper floor",
+      "Three toilet-and-bath",
+      "Private third-floor gym",
+      "Second-floor balcony",
+      "Carport with separate living and entertainment areas",
+    ],
+    note: "Listed at ₱23,000,000. Contact John Loyd to schedule a private viewing and confirm current availability.",
+    isPlaceholder: false,
+  },
+  {
+    slug: "belize-north-nangka-consolacion",
+    name: "Belize North Single-Attached Home",
+    location: "Belize North, Nangka, Consolacion, Cebu",
+    category: "House & Lot",
+    images: [
+      {
+        src: "/images/belize-north.jpg",
+        alt: "Fully furnished single-attached home at Belize North",
+      },
+      {
+        src: "/images/belize-north1.jpg",
+        alt: "Additional view of the Belize North home",
+      },
+    ],
+    priceLabel: "Assume ₱6.5M · Sale ₱8.5M",
+    bedrooms: 3,
+    bathrooms: 2,
+    floorArea: 93,
+    lotArea: 75,
+    status: "available",
+    description:
+      "A fully furnished single-attached home with parking for two cars in the high-ground Belize North community.",
+    highlights: [
+      "Listing code: CEB-20014",
+      "75 sqm lot area and 93 sqm floor area",
+      "Three bedrooms and two toilet-and-bath",
+      "Parking space for two cars",
+      "Fully furnished interiors",
+      "Customized marine-plywood cabinets and kitchen countertop",
+      "Water tank with pressure pump",
+      "Quiet neighborhood; location is advertised as high-ground and flood-free",
+      "HOA dues: ₱1,500/month",
+      "Price options: assume at ₱6,500,000 or sale at ₱8,500,000",
+    ],
+    note: "Verify assumption terms, current pricing, and property details with the agent before proceeding.",
+    isPlaceholder: false,
+  },
+  {
     slug: "mandaue-cebu-port-warehouse-for-lease",
     name: "523 sqm Warehouse near Cebu Port",
     location: "Mandaue City, Cebu",
@@ -228,7 +371,7 @@ export const properties: Property[] = [
     bathrooms: 2,
     floorArea: null,
     lotArea: 47,
-    status: "available",
+    status: "sold",
     description:
       "An elevated corner townhouse with mountain and sea views in Preciousville Subdivision, near Kishanta Subdivision.",
     highlights: [
