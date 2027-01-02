@@ -239,9 +239,7 @@ export default function PropertyListings() {
       >
         {selectedProperty && (
           <div className="dialog-content">
-            <div
-              className={`dialog-image${selectedProperty.images.length > 1 ? " has-gallery" : ""}`}
-            >
+            <div className="dialog-image">
               {selectedProperty.images.map((image) => (
                 <button
                   className="dialog-image-item"
